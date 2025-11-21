@@ -1,0 +1,44 @@
+.employee-table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.employee-table th, 
+.employee-table td {
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    text-align: center;
+}
+
+.employee-table th {
+    background: #007BFF;
+    color: white;
+    text-transform: uppercase;
+}
+
+.employee-table tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+.employee-table tr:hover {
+    background: #eaf3ff;
+}
+
+.employee-table a {
+    text-decoration: none;
+    color: #007BFF;
+    font-weight: bold;
+}
+
+.employee-table a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.delete-btn {
+    color: red !important;
+}

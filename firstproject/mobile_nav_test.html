@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Navigation Test</title>
+    <style>
+        /* Copy essential styles for testing */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+        
+        .hamburger-line {
+            width: 24px;
+            height: 3px;
+            background-color: white;
+            margin: 2px 0;
+            transition: 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        .mobile-menu-toggle.active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        
+        .mobile-menu-toggle.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .mobile-menu-toggle.active .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+        
+        .main {
+            padding: 2rem 0;
+            min-height: 80vh;
+        }
+        
+        .test-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+                flex-direction: column;
+                padding: 80px 20px 20px;
+                box-shadow: 0 20px 25px rgba(0,0,0,0.25);
+                transition: right 0.3s ease;
+                z-index: 1000;
+                gap: 0.5rem;
+            }
+            
+            .nav.nav-open {
+                right: 0;
+            }
+            
+            .nav-link {
+                padding: 1rem 1.5rem;
+                text-align: center;
+                font-size: 1.1rem;
+                width: 100%;
+                display: block;
+                margin-bottom: 0.25rem;
+            }
+            
+            .nav-link:hover {
+                background-color: rgba(255, 255, 255, 0.15);
+                transform: translateX(5px);
+            }
+            
+            body.menu-open {
+                overflow: hidden;
+            }
+            
+            .nav.nav-open::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: -280px;
+                width: 100vw;
+                height: 100vh;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: -1;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav {
+                width: 100vw;
+                right: -100vw;
+            }
+            
+            .nav.nav-open {
+                right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Employee Management System</a>
+                
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                
+                <nav class="nav" id="mainNav">
+                    <a href="#" class="nav-link">🏠 Home</a>
+                    <a href="#" class="nav-link">👥 View Employees</a>
+                    <a href="#" class="nav-link">➕ New Employee</a>
+                    <a href="#" class="nav-link">⚙️ Admin</a>
+                    <a href="#" class="nav-link">🚪 Logout</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="test-content">
+                <h1>Mobile Navigation Test</h1>
+                <p>यह page mobile navigation test करने के लिए है।</p>
+                <br>
+                <h3>Instructions:</h3>
+                <ul>
+                    <li>Desktop पर: Normal navigation menu दिखेगा</li>
+                    <li>Mobile/Tablet पर: Hamburger menu (3 lines) दिखेगा</li>
+                    <li>Hamburger button click करने पर side menu खुलेगा</li>
+                    <li>Menu items पर click करने पर menu बंद हो जाएगा</li>
+                    <li>Outside click करने पर भी menu बंद हो जाएगा</li>
+                </ul>
+                <br>
+                <p><strong>Test करने के लिए:</strong></p>
+                <ol>
+                    <li>Browser में Developer Tools खोलें (F12)</li>
+                    <li>Mobile view में switch करें</li>
+                    <li>Hamburger menu test करें</li>
+                </ol>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mainNav = document.getElementById('mainNav');
+            
+            if (mobileMenuToggle && mainNav) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    mainNav.classList.toggle('nav-open');
+                    document.body.classList.toggle('menu-open');
+                });
+                
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenuToggle.classList.remove('active');
+                        mainNav.classList.remove('nav-open');
+                        document.body.classList.remove('menu-open');
+                    });
+                });
+                
+                document.addEventListener('click', function(event) {
+                    if (!mainNav.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+                        mobileMenuToggle.classList.remove('active');
+                        mainNav.classList.remove('nav-open');
+                        document.body.classList.remove('menu-open');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{% extends 'menu.html' %}
+
+{% block title %}Dashboard - Employee Management System{% endblock %}
+
+{% block home %}
+<div class="fade-in">
+    <!-- Welcome Section -->
+    <div class="card">
+        <div class="card-header">
+            <h1 class="card-title">👋 Welcome to Employee Management System</h1>
+            <p class="card-subtitle">Streamline your workforce management with our comprehensive solution</p>
+        </div>
+        
+        {% if request.session.is_logged_in and request.session.realname %}
+            <div class="mb-4">
+                <p style="font-size: 1.125rem; color: var(--gray-600);">
+                    Hello, <strong style="color: var(--primary-color);">{{ request.session.realname }}</strong>! 
+                    Ready to manage your team effectively?
+                </p>
+            </div>
+        {% endif %}
+        
+        <!-- Quick Stats -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <div style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; padding: 1.5rem; border-radius: 0.75rem; text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
+                <div style="font-size: 1.25rem; font-weight: 600;">Total Employees</div>
+                <div style="font-size: 2rem; font-weight: 700;">{{ total_employees|default:"--" }}</div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 1.5rem; border-radius: 0.75rem; text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                <div style="font-size: 1.25rem; font-weight: 600;">Active Today</div>
+                <div style="font-size: 2rem; font-weight: 700;">{{ active_today|default:"--" }}</div>
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 1.5rem; border-radius: 0.75rem; text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📈</div>
+                <div style="font-size: 1.25rem; font-weight: 600;">This Month</div>
+                <div style="font-size: 2rem; font-weight: 700;">{{ new_this_month|default:"--" }}</div>
+            </div>
+        </div>
+    </div>
+
+   
+   
+
+   
+
+    <!-- Getting Started -->
+    {% if not request.session.is_logged_in %}
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">🚀 Get Started</h2>
+            <p class="card-subtitle">Join thousands of companies managing their workforce with our system</p>
+        </div>
+        
+        <div style="text-align: center;">
+            <div style="margin-bottom: 2rem;">
+                <p style="font-size: 1.125rem; color: var(--gray-600); margin-bottom: 1rem;">
+                    Ready to transform your employee management process?
+                </p>
+                <p style="color: var(--gray-500);">
+                    Create an account or log in to access all features
+                </p>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">📝 Create Account</a>
+                <a href="{% url 'login' %}" class="btn btn-outline btn-lg">🔑 Login</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+/* Additional styles for feature cards hover effect */
+div[style*="border: 2px solid var(--gray-200)"]:hover {
+    border-color: var(--primary-color) !important;
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+</style>
+{% endblock home %}

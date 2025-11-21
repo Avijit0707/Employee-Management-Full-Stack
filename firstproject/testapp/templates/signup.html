@@ -1,0 +1,117 @@
+{% extends "menu.html" %}
+
+{% block title %}Sign Up - Employee Management System{% endblock %}
+
+{% block signup %}
+<div class="fade-in" style="max-width: 500px; margin: 2rem auto;">
+    <div class="card">
+        <div class="card-header text-center">
+            <h1 class="card-title">📝 Create Account</h1>
+            <p class="card-subtitle">Join our Employee Management System</p>
+        </div>
+        
+        <!-- Error Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-error">
+                    <strong>⚠️ Error:</strong> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <form action="{% url 'saveuser' %}" method="post" class="form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="username" class="form-label">Username *</label>
+                <input type="text" 
+                       id="username" 
+                       name="username" 
+                       class="form-input" 
+                       placeholder="Choose a unique username"
+                       required
+                       minlength="3"
+                       maxlength="20">
+                <small style="color: var(--gray-500); font-size: 0.875rem;">
+                    3-20 characters, letters and numbers only
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password *</label>
+                <input type="password" 
+                       id="password" 
+                       name="password" 
+                       class="form-input" 
+                       placeholder="Create a secure password"
+                       required
+                       minlength="4"
+                       maxlength="20">
+                <small style="color: var(--gray-500); font-size: 0.875rem;">
+                    4-20 characters for security
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="realname" class="form-label">Full Name *</label>
+                <input type="text" 
+                       id="realname" 
+                       name="realname" 
+                       class="form-input" 
+                       placeholder="Enter your full name"
+                       required
+                       maxlength="20">
+                <small style="color: var(--gray-500); font-size: 0.875rem;">
+                    Your display name in the system
+                </small>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg" style="width: 100%; margin-bottom: 1rem;">
+                🚀 Create Account
+            </button>
+        </form>
+        
+        <div style="text-align: center; padding-top: 1rem; border-top: 1px solid var(--gray-200);">
+            <p style="color: var(--gray-600); margin-bottom: 1rem;">
+                Already have an account?
+            </p>
+            <a href="{% url 'login' %}" class="btn btn-outline" style="width: 100%;">
+                🔑 Sign In Instead
+            </a>
+        </div>
+    </div>
+    
+    <!-- Benefits Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title text-center">🎯 Why Join Us?</h2>
+        </div>
+        
+        <div style="display: grid; gap: 1rem;">
+            <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; border-radius: 0.5rem; background-color: var(--gray-50);">
+                <div style="font-size: 1.5rem;">⚡</div>
+                <div>
+                    <h4 style="color: var(--gray-800); margin-bottom: 0.25rem;">Easy to Use</h4>
+                    <p style="color: var(--gray-600); font-size: 0.875rem; margin: 0;">Intuitive interface for efficient workforce management</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; border-radius: 0.5rem; background-color: var(--gray-50);">
+                <div style="font-size: 1.5rem;">🔐</div>
+                <div>
+                    <h4 style="color: var(--gray-800); margin-bottom: 0.25rem;">Secure & Reliable</h4>
+                    <p style="color: var(--gray-600); font-size: 0.875rem; margin: 0;">Your data is protected with enterprise-grade security</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; border-radius: 0.5rem; background-color: var(--gray-50);">
+                <div style="font-size: 1.5rem;">📱</div>
+                <div>
+                    <h4 style="color: var(--gray-800); margin-bottom: 0.25rem;">Access Anywhere</h4>
+                    <p style="color: var(--gray-600); font-size: 0.875rem; margin: 0;">Responsive design works on desktop, tablet, and mobile</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

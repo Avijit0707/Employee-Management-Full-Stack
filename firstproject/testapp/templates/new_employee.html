@@ -1,0 +1,125 @@
+{% extends "menu.html" %}
+
+{% block title %}Add New Employee - Employee Management System{% endblock %}
+
+{% block new_employee %}
+<div class="fade-in">
+    <div class="card">
+        <div class="card-header">
+            <div class="flex justify-between align-center">
+                <div>
+                    <h1 class="card-title">➕ Add New Employee</h1>
+                    <p class="card-subtitle">Enter the details of the new team member</p>
+                </div>
+                <a href="{% url 'view-employees' %}" class="btn btn-secondary">
+                    ← Back to Employees
+                </a>
+            </div>
+        </div>
+        
+        <form action="{% url 'insert-employee' %}" method="post" class="form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="first_name" class="form-label">First Name *</label>
+                <input type="text" 
+                       id="first_name" 
+                       name="first_name" 
+                       class="form-input" 
+                       placeholder="Enter first name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="last_name" class="form-label">Last Name *</label>
+                <input type="text" 
+                       id="last_name" 
+                       name="last_name" 
+                       class="form-input" 
+                       placeholder="Enter last name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" 
+                       id="email" 
+                       name="email" 
+                       class="form-input" 
+                       placeholder="employee@company.com"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="salary" class="form-label">Annual Salary</label>
+                <input type="number" 
+                       id="salary" 
+                       name="salary" 
+                       class="form-input" 
+                       placeholder="50000"
+                       value="0"
+                       min="0"
+                       step="1000">
+            </div>
+
+            <div class="form-group">
+                <label for="hire_date" class="form-label">Hire Date *</label>
+                <input type="date" 
+                       id="hire_date" 
+                       name="hire_date" 
+                       class="form-input" 
+                       required>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                <button type="submit" class="btn btn-success btn-lg">
+                    ✅ Add Employee
+                </button>
+                <a href="{% url 'view-employees' %}" class="btn btn-outline btn-lg">
+                    ❌ Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Guidelines Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">📋 Guidelines</h2>
+            <p class="card-subtitle">Please follow these guidelines when adding a new employee</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+            <div style="padding: 1rem; border-left: 4px solid var(--accent-color); background-color: var(--gray-50);">
+                <h4 style="color: var(--gray-800); margin-bottom: 0.5rem;">✅ Required Information</h4>
+                <p style="color: var(--gray-600); font-size: 0.875rem;">
+                    First name, last name, email, and hire date are mandatory fields.
+                </p>
+            </div>
+            
+            <div style="padding: 1rem; border-left: 4px solid var(--primary-color); background-color: var(--gray-50);">
+                <h4 style="color: var(--gray-800); margin-bottom: 0.5rem;">📧 Email Address</h4>
+                <p style="color: var(--gray-600); font-size: 0.875rem;">
+                    Use a valid company email address for official communications.
+                </p>
+            </div>
+            
+            <div style="padding: 1rem; border-left: 4px solid var(--accent-warning); background-color: var(--gray-50);">
+                <h4 style="color: var(--gray-800); margin-bottom: 0.5rem;">💰 Salary Information</h4>
+                <p style="color: var(--gray-600); font-size: 0.875rem;">
+                    Enter the annual salary amount. Leave as 0 if not determined yet.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Set today's date as default for hire date
+document.addEventListener('DOMContentLoaded', function() {
+    const hireDateInput = document.getElementById('hire_date');
+    const today = new Date().toISOString().split('T')[0];
+    hireDateInput.value = today;
+});
+</script>
+{% endblock %}

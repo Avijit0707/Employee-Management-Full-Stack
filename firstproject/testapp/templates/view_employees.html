@@ -1,0 +1,124 @@
+{% extends "menu.html" %}
+
+{% block title %}Employee Directory - Employee Management System{% endblock %}
+
+{% block view_employee %}
+<div class="fade-in">
+    <div class="card">
+        <div class="card-header">
+            <div class="flex justify-between align-center">
+                <div>
+                    <h1 class="card-title">👥 Employee Directory</h1>
+                    <p class="card-subtitle">Manage and view all your employees in one place</p>
+                </div>
+                <a href="{% url 'new-employee' %}" class="btn btn-success">
+                    ➕ Add New Employee
+                </a>
+            </div>
+        </div>
+        
+        {% if employees %}
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Employee Name</th>
+                            <th>Email Address</th>
+                            <th>Salary</th>
+                            <th>Date of Joining</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in employees %}
+                        <tr>
+                            <td>
+                                <strong style="color: var(--primary-color);">#{{ emp.id }}</strong>
+                            </td>
+                            <td>
+                                <a href="{% url 'update-employee-from' emp.id %}" style="text-decoration: none;">
+                                    <div style="font-weight: 600; color: var(--gray-800);">
+                                        {{ emp.first_name }} {{ emp.last_name }}
+                                    </div>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="mailto:{{ emp.email }}" style="color: var(--primary-color); text-decoration: none;">
+                                    {{ emp.email }}
+                                </a>
+                            </td>
+                            <td>
+                                <span style="font-weight: 600; color: var(--accent-color);">
+                                    ${{ emp.salary|floatformat:0|default:"0" }}
+                                </span>
+                            </td>
+                            <td>
+                                <span style="color: var(--gray-600);">
+                                    {{ emp.hire_date|date:"M d, Y" }}
+                                </span>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <a href="{% url 'update-employee-from' emp.id %}" 
+                                       class="btn btn-primary btn-sm" 
+                                       title="Edit Employee">
+                                        ✏️ Edit
+                                    </a>
+                                    <a href="{% url 'delete-employee' emp.id %}" 
+                                       class="btn btn-danger btn-sm" 
+                                       title="Delete Employee"
+                                       onclick="return confirm('Are you sure you want to delete {{ emp.first_name }} {{ emp.last_name }}?')">
+                                        🗑️ Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Summary Information -->
+            <div style="margin-top: 1.5rem; padding: 1rem; background-color: var(--gray-50); border-radius: 0.5rem; border-left: 4px solid var(--primary-color);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; text-align: center;">
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">
+                            {{ employees.count }}
+                        </div>
+                        <div style="color: var(--gray-600); font-size: 0.875rem;">
+                            Total Employees
+                        </div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-color);">
+                            ${{ total_salary|floatformat:0|default:"0" }}
+                        </div>
+                        <div style="color: var(--gray-600); font-size: 0.875rem;">
+                            Total Payroll
+                        </div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-warning);">
+                            ${{ average_salary|floatformat:0|default:"0" }}
+                        </div>
+                        <div style="color: var(--gray-600); font-size: 0.875rem;">
+                            Average Salary
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <!-- Empty State -->
+            <div style="text-align: center; padding: 3rem; color: var(--gray-500);">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">👥</div>
+                <h3 style="color: var(--gray-700); margin-bottom: 0.5rem;">No Employees Found</h3>
+                <p style="margin-bottom: 2rem;">Start building your team by adding your first employee.</p>
+                <a href="{% url 'new-employee' %}" class="btn btn-primary btn-lg">
+                    ➕ Add First Employee
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
